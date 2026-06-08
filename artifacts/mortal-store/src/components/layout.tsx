@@ -7,11 +7,11 @@ import logoImg from "@assets/IMG_20260608_202615_248_1780939598298.jpg";
 const WHATSAPP_NUMBER = "9647880545149";
 
 const CATEGORIES = [
-  { id: "laptops",     nameAr: "لاب توب" },
-  { id: "accessories", nameAr: "ملحقات" },
-  { id: "controllers", nameAr: "دركسون" },
-  { id: "monitors",    nameAr: "شاشات" },
-  { id: "builds",      nameAr: "تجميعات" },
+  { id: "laptops",     nameAr: "لاب توب",  emoji: "💻" },
+  { id: "accessories", nameAr: "ملحقات",   emoji: "🖱️" },
+  { id: "controllers", nameAr: "دركسون",   emoji: "🛞" },
+  { id: "monitors",    nameAr: "شاشات",    emoji: "🖥️" },
+  { id: "builds",      nameAr: "تجميعات",  emoji: "⚙️" },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -93,25 +93,25 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </button>
 
               {menuOpen && (
-                <div className="absolute right-0 top-12 w-48 bg-card border border-border rounded-xl shadow-xl overflow-hidden z-50">
-                  <div className="px-3 pt-3 pb-1">
-                    <p className="text-xs text-muted-foreground font-medium">الأقسام</p>
-                  </div>
+                <div className="absolute right-0 top-12 w-56 bg-card border border-border rounded-2xl shadow-2xl z-50 p-3 space-y-1" dir="rtl">
+                  <p className="text-xs text-muted-foreground font-semibold px-2 pb-1">الأقسام</p>
                   {CATEGORIES.map((cat) => (
                     <Link
                       key={cat.id}
                       href={`/category/${cat.id}`}
                       onClick={() => setMenuOpen(false)}
                     >
-                      <div className="px-3 py-2.5 hover:bg-muted transition-colors cursor-pointer text-sm font-medium">
-                        {cat.nameAr}
+                      <div className="flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-primary/10 hover:text-primary border border-transparent hover:border-primary/20 transition-all cursor-pointer">
+                        <span className="text-lg">{cat.emoji}</span>
+                        <span className="font-semibold text-base">{cat.nameAr}</span>
                       </div>
                     </Link>
                   ))}
-                  <div className="border-t border-border mx-3 my-1" />
+                  <div className="border-t border-border my-1 mx-1" />
                   <Link href="/admin/login" onClick={() => setMenuOpen(false)}>
-                    <div className="px-3 py-2.5 hover:bg-muted transition-colors cursor-pointer mb-1 text-sm text-muted-foreground">
-                      تسجيل دخول الإدارة
+                    <div className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-muted transition-colors cursor-pointer">
+                      <span className="text-lg">🔐</span>
+                      <span className="text-sm text-muted-foreground font-medium">تسجيل دخول الإدارة</span>
                     </div>
                   </Link>
                 </div>
