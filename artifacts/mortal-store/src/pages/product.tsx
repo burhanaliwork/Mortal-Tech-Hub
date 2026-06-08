@@ -4,7 +4,7 @@ import { formatIQD } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/context/cart";
 
-const WHATSAPP_NUMBER = "9647880548146";
+const WHATSAPP_NUMBER = "9647880545149";
 
 const CATEGORY_EMOJIS: Record<string, string> = {
   laptops:     "💻",

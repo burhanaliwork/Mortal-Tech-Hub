@@ -4,7 +4,7 @@ import { useCart } from "@/context/cart";
 import { CartSidebar } from "@/components/cart-sidebar";
 import logoImg from "@assets/IMG_20260608_202615_248_1780939598298.jpg";
 
-const WHATSAPP_NUMBER = "9647880548146";
+const WHATSAPP_NUMBER = "9647880545149";
 
 const CATEGORIES = [
   { id: "laptops",     nameAr: "لاب توب" },
@@ -84,12 +84,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <div className="relative" ref={menuRef}>
               <button
                 onClick={() => setMenuOpen((v) => !v)}
-                className="w-9 h-9 flex flex-col items-center justify-center gap-1.5 rounded-lg hover:bg-muted transition-colors"
+                className="w-10 h-10 flex flex-col items-center justify-center gap-[5px] rounded-lg hover:bg-muted transition-colors"
                 aria-label="القائمة"
               >
-                <span className="w-1 h-1 rounded-full bg-foreground"></span>
-                <span className="w-1 h-1 rounded-full bg-foreground"></span>
-                <span className="w-1 h-1 rounded-full bg-foreground"></span>
+                <span className="w-1.5 h-1.5 rounded-full bg-foreground"></span>
+                <span className="w-1.5 h-1.5 rounded-full bg-foreground"></span>
+                <span className="w-1.5 h-1.5 rounded-full bg-foreground"></span>
               </button>
 
               {menuOpen && (

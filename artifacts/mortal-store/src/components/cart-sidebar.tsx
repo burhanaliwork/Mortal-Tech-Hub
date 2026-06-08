@@ -1,7 +1,7 @@
 import { useCart } from "@/context/cart";
 import { formatIQD } from "@/lib/format";
 
-const WHATSAPP_NUMBER = "9647880548146";
+const WHATSAPP_NUMBER = "9647880545149";
 
 function buildWhatsAppMessage(items: ReturnType<typeof useCart>["items"], total: number) {
   const lines = items.map(

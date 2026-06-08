@@ -30,6 +30,14 @@ export default function Category() {
 
   return (
     <div className="space-y-8">
+      <button
+        onClick={() => window.history.back()}
+        className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors text-sm"
+      >
+        <span>→</span>
+        رجوع
+      </button>
+
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-border pb-6">
         <div className="flex items-center gap-4">
           <span className="text-5xl">{CATEGORY_EMOJIS[categoryId ?? ""] ?? "📦"}</span>
