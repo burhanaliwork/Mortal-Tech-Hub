@@ -1,0 +1,93 @@
+import { useListCategories, useListProducts } from "@workspace/api-client-react";
+import { Link } from "wouter";
+import { formatIQD } from "@/lib/format";
+import { Package } from "lucide-react";
+
+export default function Home() {
+  const { data: categories, isLoading: loadingCats } = useListCategories();
+  const { data: featured, isLoading: loadingFeatured } = useListProducts();
+
+  const featuredProducts = featured?.filter(p => p.featured).slice(0, 4) || [];
+
+  return (
+    <div className="space-y-16">
+      {/* Hero */}
+      <section className="relative rounded-2xl overflow-hidden bg-card border border-border p-8 md:p-16 flex flex-col items-center justify-center text-center shadow-xl">
+        <div className="absolute inset-0 bg-gradient-to-tr from-background to-primary/10 opacity-50"></div>
+        <div className="relative z-10 max-w-3xl space-y-6">
+          <h1 className="text-4xl md:text-6xl font-bold text-foreground">
+            Serious Gear. <br/> <span className="text-primary">Clean Builds.</span>
+          </h1>
+          <p className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto" dir="rtl">
+            متجر عراقي متخصص بأرقى قطع البي سي واللابتوبات.
+          </p>
+        </div>
+      </section>
+
+      {/* Categories */}
+      <section className="space-y-6">
+        <div className="flex items-center justify-between">
+          <h2 className="text-2xl font-bold tracking-tight">Categories</h2>
+        </div>
+        
+        {loadingCats ? (
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+            {[1,2,3,4,5].map(i => <div key={i} className="h-32 bg-card rounded-xl animate-pulse" />)}
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+            {categories?.map((cat) => (
+              <Link key={cat.id} href={`/category/${cat.id}`}>
+                <div className="bg-card border border-border rounded-xl p-6 flex flex-col items-center justify-center gap-3 hover:border-primary transition-all cursor-pointer group hover:shadow-[0_0_20px_rgba(0,188,212,0.15)]">
+                  <Package className="h-8 w-8 text-primary group-hover:scale-110 transition-transform" />
+                  <div className="text-center">
+                    <div className="font-bold">{cat.name}</div>
+                    <div className="text-xs text-muted-foreground" dir="rtl">{cat.nameAr}</div>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* Featured Products */}
+      <section className="space-y-6">
+        <h2 className="text-2xl font-bold tracking-tight">Featured Gear</h2>
+        
+        {loadingFeatured ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+            {[1,2,3,4].map(i => <div key={i} className="h-80 bg-card rounded-xl animate-pulse" />)}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+            {featuredProducts.map((product) => (
+              <Link key={product.id} href={`/product/${product.id}`}>
+                <div className="bg-card border border-border rounded-xl overflow-hidden group cursor-pointer hover:border-primary transition-all flex flex-col h-full">
+                  <div className="aspect-square bg-muted relative p-4 flex items-center justify-center">
+                    {product.imageUrl ? (
+                      <img src={product.imageUrl} alt={product.name} className="object-contain h-full w-full group-hover:scale-105 transition-transform duration-500" />
+                    ) : (
+                      <Package className="h-16 w-16 text-muted-foreground opacity-50" />
+                    )}
+                    {product.inStock ? (
+                      <div className="absolute top-3 right-3 bg-primary/20 text-primary text-xs font-bold px-2 py-1 rounded">In Stock</div>
+                    ) : (
+                      <div className="absolute top-3 right-3 bg-destructive/20 text-destructive text-xs font-bold px-2 py-1 rounded">Out of Stock</div>
+                    )}
+                  </div>
+                  <div className="p-4 flex flex-col flex-1">
+                    <h3 className="font-medium text-foreground line-clamp-2 flex-1">{product.name}</h3>
+                    <div className="mt-4 text-primary font-bold text-lg">
+                      {formatIQD(product.price)}
+                    </div>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}
