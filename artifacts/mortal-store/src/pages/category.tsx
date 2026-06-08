@@ -5,11 +5,12 @@ import { formatIQD } from "@/lib/format";
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
+import { useCart } from "@/context/cart";
 
 const CATEGORY_EMOJIS: Record<string, string> = {
   laptops:     "💻",
   accessories: "🖱️",
-  controllers: "🎮",
+  controllers: "🛞",
   monitors:    "🖥️",
   builds:      "⚙️",
 };
@@ -18,6 +19,7 @@ export default function Category() {
   const [match, params] = useRoute("/category/:id");
   const categoryId = params?.id;
   const [search, setSearch] = useState("");
+  const { addItem } = useCart();
 
   const { data: categories } = useListCategories();
   const { data: products, isLoading } = useListProducts({ category: categoryId, search: search || undefined });
@@ -60,28 +62,38 @@ export default function Category() {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           {products?.map((product) => (
-            <Link key={product.id} href={`/product/${product.id}`}>
-              <div className="bg-card border border-border rounded-xl overflow-hidden group cursor-pointer hover:border-primary transition-all flex flex-col h-full">
-                <div className="aspect-square bg-muted relative flex items-center justify-center overflow-hidden">
+            <div key={product.id} className="bg-card border border-border rounded-xl overflow-hidden group hover:border-primary transition-all flex flex-col h-full">
+              <Link href={`/product/${product.id}`}>
+                <div className="aspect-square bg-muted relative flex items-center justify-center overflow-hidden cursor-pointer">
                   {product.imageUrl ? (
                     <img src={product.imageUrl} alt={product.name} className="object-cover h-full w-full group-hover:scale-105 transition-transform duration-500" />
                   ) : (
                     <span className="text-6xl opacity-30">{CATEGORY_EMOJIS[product.category] ?? "📦"}</span>
                   )}
                 </div>
-                <div className="p-4 flex flex-col flex-1">
-                  <h3 className="font-medium text-foreground line-clamp-2 flex-1 text-sm">{product.name}</h3>
-                  <div className="mt-3 flex items-center justify-between">
-                    <div className="text-primary font-bold text-lg">
-                      {formatIQD(product.price)}
-                    </div>
+              </Link>
+              <div className="p-4 flex flex-col flex-1">
+                <Link href={`/product/${product.id}`}>
+                  <h3 className="font-medium text-foreground line-clamp-2 flex-1 text-sm cursor-pointer hover:text-primary transition-colors">{product.name}</h3>
+                </Link>
+                <div className="mt-3 flex items-center justify-between gap-2">
+                  <div className="text-primary font-bold text-lg">{formatIQD(product.price)}</div>
+                  <div className="flex items-center gap-1">
                     {!product.inStock && (
                       <span className="text-xs text-destructive bg-destructive/10 px-2 py-1 rounded font-bold">غير متوفر</span>
+                    )}
+                    {product.inStock && (
+                      <button
+                        onClick={() => addItem({ id: product.id, name: product.name, price: product.price, imageUrl: product.imageUrl ?? null, category: product.category })}
+                        className="text-xs bg-primary/10 hover:bg-primary/20 text-primary font-bold px-2.5 py-1.5 rounded-lg transition-colors"
+                      >
+                        + السلة
+                      </button>
                     )}
                   </div>
                 </div>
               </div>
-            </Link>
+            </div>
           ))}
         </div>
       )}
