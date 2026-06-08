@@ -42,13 +42,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <div className="bg-primary text-primary-foreground overflow-hidden w-full relative z-50">
         <div className="whitespace-nowrap py-1.5 font-bold text-sm flex gap-12 animate-marquee items-center">
           <span>⚡ توصيل سريع لكل المحافظات العراق</span>
-          <span>✓ شغل نظيف</span>
           <span>🎧 دعم بعد البيع</span>
           <span>⚡ توصيل سريع لكل المحافظات العراق</span>
-          <span>✓ شغل نظيف</span>
           <span>🎧 دعم بعد البيع</span>
           <span>⚡ توصيل سريع لكل المحافظات العراق</span>
-          <span>✓ شغل نظيف</span>
           <span>🎧 دعم بعد البيع</span>
         </div>
       </div>
@@ -56,8 +53,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
       {/* Header */}
       <header className="sticky top-0 z-40 w-full border-b border-border bg-card/90 backdrop-blur-md shadow-sm">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-          {/* Logo — right in RTL */}
-          <Link href="/" className="flex items-center gap-3 transition-opacity hover:opacity-80">
+          {/* Logo — right in RTL, nudged slightly left */}
+          <Link href="/" className="flex items-center gap-3 transition-opacity hover:opacity-80 mr-4">
             <span className="text-2xl font-bold tracking-tight lowercase">mortal</span>
             <img src={logoImg} alt="mortal store" className="h-10 w-10 object-contain rounded-md" />
           </Link>
@@ -93,8 +90,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </button>
 
               {menuOpen && (
-                <div className="absolute right-0 top-12 w-56 bg-card border border-border rounded-2xl shadow-2xl z-50 p-3 space-y-1" dir="rtl">
-                  <p className="text-xs text-muted-foreground font-semibold px-2 pb-1">الأقسام</p>
+                <div className="absolute left-0 top-12 w-56 bg-card border border-border rounded-2xl shadow-2xl z-50 p-3 space-y-1" dir="rtl">
+                  {/* Home link first */}
+                  <Link href="/" onClick={() => setMenuOpen(false)}>
+                    <div className="flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-primary/10 hover:text-primary border border-transparent hover:border-primary/20 transition-all cursor-pointer">
+                      <span className="text-lg">🏠</span>
+                      <span className="font-semibold text-base">الرئيسية</span>
+                    </div>
+                  </Link>
+                  <div className="border-t border-border my-1 mx-1" />
+                  <p className="text-xs text-muted-foreground font-semibold px-2 pb-1 pt-1">الأقسام</p>
                   {CATEGORIES.map((cat) => (
                     <Link
                       key={cat.id}

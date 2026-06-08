@@ -1,4 +1,4 @@
-import { useRoute } from "wouter";
+import { useRoute, useLocation } from "wouter";
 import { useListProducts, useListCategories } from "@workspace/api-client-react";
 import { Link } from "wouter";
 import { formatIQD } from "@/lib/format";
@@ -20,6 +20,7 @@ export default function Category() {
   const categoryId = params?.id;
   const [search, setSearch] = useState("");
   const { addItem } = useCart();
+  const [, navigate] = useLocation();
 
   const { data: categories } = useListCategories();
   const { data: products, isLoading } = useListProducts({ category: categoryId, search: search || undefined });
@@ -31,11 +32,11 @@ export default function Category() {
   return (
     <div className="space-y-8">
       <button
-        onClick={() => window.history.back()}
+        onClick={() => navigate("/")}
         className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors text-sm"
       >
         <span>→</span>
-        رجوع
+        رجوع للرئيسية
       </button>
 
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-border pb-6">
