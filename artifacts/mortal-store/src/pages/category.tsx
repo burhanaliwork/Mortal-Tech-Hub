@@ -2,9 +2,17 @@ import { useRoute } from "wouter";
 import { useListProducts, useListCategories } from "@workspace/api-client-react";
 import { Link } from "wouter";
 import { formatIQD } from "@/lib/format";
-import { Package, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
+
+const CATEGORY_EMOJIS: Record<string, string> = {
+  laptops:     "💻",
+  accessories: "🖱️",
+  controllers: "🎮",
+  monitors:    "🖥️",
+  builds:      "⚙️",
+};
 
 export default function Category() {
   const [match, params] = useRoute("/category/:id");
@@ -21,16 +29,19 @@ export default function Category() {
   return (
     <div className="space-y-8">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-border pb-6">
-        <div>
-          <h1 className="text-3xl font-bold text-foreground capitalize">{category?.name || categoryId}</h1>
-          {category?.nameAr && <p className="text-muted-foreground mt-2 text-xl" dir="rtl">{category.nameAr}</p>}
+        <div className="flex items-center gap-4">
+          <span className="text-5xl">{CATEGORY_EMOJIS[categoryId ?? ""] ?? "📦"}</span>
+          <div>
+            <h1 className="text-3xl font-bold text-foreground">{category?.nameAr || categoryId}</h1>
+            <p className="text-muted-foreground mt-1 text-sm">{category?.count ?? 0} منتج</p>
+          </div>
         </div>
-        
+
         <div className="relative max-w-sm w-full">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input 
-            placeholder="Search gear..." 
-            className="pl-10 bg-card border-border"
+          <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <Input
+            placeholder="ابحث عن منتج..."
+            className="pr-10 bg-card border-border text-right"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
@@ -43,29 +54,29 @@ export default function Category() {
         </div>
       ) : products?.length === 0 ? (
         <div className="text-center py-20 text-muted-foreground border-2 border-dashed border-border rounded-xl">
-          <Package className="h-12 w-12 mx-auto mb-4 opacity-50" />
-          <p className="text-lg">No products found.</p>
+          <span className="text-5xl block mb-4">{CATEGORY_EMOJIS[categoryId ?? ""] ?? "📦"}</span>
+          <p className="text-lg">لا توجد منتجات في هذا القسم</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           {products?.map((product) => (
             <Link key={product.id} href={`/product/${product.id}`}>
               <div className="bg-card border border-border rounded-xl overflow-hidden group cursor-pointer hover:border-primary transition-all flex flex-col h-full">
-                <div className="aspect-square bg-muted relative p-4 flex items-center justify-center">
+                <div className="aspect-square bg-muted relative flex items-center justify-center overflow-hidden">
                   {product.imageUrl ? (
-                    <img src={product.imageUrl} alt={product.name} className="object-contain h-full w-full group-hover:scale-105 transition-transform duration-500" />
+                    <img src={product.imageUrl} alt={product.name} className="object-cover h-full w-full group-hover:scale-105 transition-transform duration-500" />
                   ) : (
-                    <Package className="h-16 w-16 text-muted-foreground opacity-50" />
+                    <span className="text-6xl opacity-30">{CATEGORY_EMOJIS[product.category] ?? "📦"}</span>
                   )}
                 </div>
                 <div className="p-4 flex flex-col flex-1">
-                  <h3 className="font-medium text-foreground line-clamp-2 flex-1">{product.name}</h3>
-                  <div className="mt-4 flex items-center justify-between">
+                  <h3 className="font-medium text-foreground line-clamp-2 flex-1 text-sm">{product.name}</h3>
+                  <div className="mt-3 flex items-center justify-between">
                     <div className="text-primary font-bold text-lg">
                       {formatIQD(product.price)}
                     </div>
                     {!product.inStock && (
-                      <span className="text-xs text-destructive bg-destructive/10 px-2 py-1 rounded font-bold">Out of stock</span>
+                      <span className="text-xs text-destructive bg-destructive/10 px-2 py-1 rounded font-bold">غير متوفر</span>
                     )}
                   </div>
                 </div>

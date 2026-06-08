@@ -1,12 +1,26 @@
-import { useRoute, useLocation } from "wouter";
+import { useRoute } from "wouter";
 import { useGetProduct } from "@workspace/api-client-react";
-import { Package, ArrowLeft } from "lucide-react";
 import { formatIQD } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 
+const CATEGORY_EMOJIS: Record<string, string> = {
+  laptops:     "💻",
+  accessories: "🖱️",
+  controllers: "🎮",
+  monitors:    "🖥️",
+  builds:      "⚙️",
+};
+
+const CATEGORY_AR: Record<string, string> = {
+  laptops:     "لاب توب",
+  accessories: "ملحقات",
+  controllers: "دركسون",
+  monitors:    "شاشات",
+  builds:      "تجميعات",
+};
+
 export default function ProductDetail() {
   const [match, params] = useRoute("/product/:id");
-  const [, navigate] = useLocation();
   const productId = Number(params?.id);
 
   const { data: product, isLoading, error } = useGetProduct(productId, {
@@ -33,10 +47,10 @@ export default function ProductDetail() {
   if (error || !product) {
     return (
       <div className="text-center py-20">
-        <Package className="h-12 w-12 mx-auto mb-4 text-muted-foreground opacity-50" />
-        <p className="text-lg text-muted-foreground">Product not found.</p>
-        <Button variant="outline" className="mt-4" onClick={() => navigate("/")}>
-          Back to home
+        <span className="text-5xl block mb-4">📦</span>
+        <p className="text-lg text-muted-foreground">المنتج غير موجود</p>
+        <Button variant="outline" className="mt-4" onClick={() => window.history.back()}>
+          رجوع
         </Button>
       </div>
     );
@@ -48,27 +62,28 @@ export default function ProductDetail() {
         onClick={() => window.history.back()}
         className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors text-sm"
       >
-        <ArrowLeft className="h-4 w-4" />
-        Back
+        <span>→</span>
+        رجوع
       </button>
 
       <div className="grid md:grid-cols-2 gap-12">
-        <div className="aspect-square bg-card border border-border rounded-2xl overflow-hidden flex items-center justify-center p-8">
+        <div className="aspect-square bg-card border border-border rounded-2xl overflow-hidden flex items-center justify-center">
           {product.imageUrl ? (
             <img
               src={product.imageUrl}
               alt={product.name}
-              className="object-contain w-full h-full"
+              className="object-cover w-full h-full"
             />
           ) : (
-            <Package className="h-24 w-24 text-muted-foreground opacity-30" />
+            <span className="text-8xl opacity-20">{CATEGORY_EMOJIS[product.category] ?? "📦"}</span>
           )}
         </div>
 
         <div className="space-y-6 flex flex-col justify-center">
           <div>
-            <span className="text-xs text-primary font-semibold uppercase tracking-wider bg-primary/10 px-2 py-1 rounded">
-              {product.category}
+            <span className="text-xs text-primary font-semibold bg-primary/10 px-2 py-1 rounded inline-flex items-center gap-1.5">
+              <span>{CATEGORY_EMOJIS[product.category]}</span>
+              <span>{CATEGORY_AR[product.category] ?? product.category}</span>
             </span>
             <h1 className="text-3xl font-bold mt-3 text-foreground">{product.name}</h1>
           </div>
@@ -83,18 +98,18 @@ export default function ProductDetail() {
             {product.inStock ? (
               <span className="inline-flex items-center gap-2 text-sm font-medium text-green-400 bg-green-400/10 px-3 py-1.5 rounded-full">
                 <span className="h-2 w-2 rounded-full bg-green-400"></span>
-                In Stock
+                متوفر في المخزن
               </span>
             ) : (
               <span className="inline-flex items-center gap-2 text-sm font-medium text-destructive bg-destructive/10 px-3 py-1.5 rounded-full">
                 <span className="h-2 w-2 rounded-full bg-destructive"></span>
-                Out of Stock
+                غير متوفر حالياً
               </span>
             )}
           </div>
 
           <div className="pt-2 border-t border-border text-xs text-muted-foreground">
-            Added {new Date(product.createdAt).toLocaleDateString("en-IQ")}
+            تمت الإضافة بتاريخ {new Date(product.createdAt).toLocaleDateString("ar-IQ")}
           </div>
         </div>
       </div>
