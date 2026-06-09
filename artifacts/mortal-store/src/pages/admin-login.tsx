@@ -31,33 +31,33 @@ export default function AdminLogin() {
           navigate("/admin");
         },
         onError: () => {
-          setError("Invalid username or password");
+          setError("اسم المستخدم أو كلمة المرور غير صحيحة");
         },
       }
     );
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex items-center justify-center dark">
+    <div className="min-h-screen bg-background text-foreground flex items-center justify-center dark" dir="rtl">
       <div className="w-full max-w-sm space-y-8 p-8">
         <div className="flex flex-col items-center gap-4">
           <img src={logoImg} alt="mortal" className="h-16 w-16 object-contain" />
           <div className="text-center">
             <h1 className="text-2xl font-bold lowercase">mortal</h1>
-            <p className="text-sm text-muted-foreground mt-1">Admin Panel</p>
+            <p className="text-sm text-muted-foreground mt-1">لوحة التحكم</p>
           </div>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {error && (
-            <div className="bg-destructive/10 border border-destructive/30 text-destructive text-sm px-4 py-3 rounded-lg">
+            <div className="bg-destructive/10 border border-destructive/30 text-destructive text-sm px-4 py-3 rounded-lg text-right">
               {error}
             </div>
           )}
 
           <div className="space-y-2">
-            <label htmlFor="username" className="text-sm font-medium text-muted-foreground">
-              Username
+            <label htmlFor="username" className="text-sm font-medium text-muted-foreground block text-right">
+              اسم المستخدم
             </label>
             <input
               id="username"
@@ -66,14 +66,14 @@ export default function AdminLogin() {
               onChange={(e) => setUsername(e.target.value)}
               required
               autoComplete="username"
-              className="w-full bg-card border border-border rounded-lg px-4 py-2.5 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition"
+              className="w-full bg-card border border-border rounded-lg px-4 py-2.5 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition text-right"
               placeholder="admin"
             />
           </div>
 
           <div className="space-y-2">
-            <label htmlFor="password" className="text-sm font-medium text-muted-foreground">
-              Password
+            <label htmlFor="password" className="text-sm font-medium text-muted-foreground block text-right">
+              كلمة المرور
             </label>
             <input
               id="password"
@@ -82,7 +82,7 @@ export default function AdminLogin() {
               onChange={(e) => setPassword(e.target.value)}
               required
               autoComplete="current-password"
-              className="w-full bg-card border border-border rounded-lg px-4 py-2.5 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition"
+              className="w-full bg-card border border-border rounded-lg px-4 py-2.5 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition text-right"
               placeholder="••••••••"
             />
           </div>
@@ -92,7 +92,7 @@ export default function AdminLogin() {
             disabled={login.isPending}
             className="w-full bg-primary text-primary-foreground font-bold py-2.5 rounded-lg hover:opacity-90 transition disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {login.isPending ? "Signing in..." : "Sign in"}
+            {login.isPending ? "جاري تسجيل الدخول..." : "تسجيل الدخول"}
           </button>
         </form>
       </div>
